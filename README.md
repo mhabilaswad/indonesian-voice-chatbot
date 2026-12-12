@@ -1,43 +1,73 @@
-# Voice Chatbot UAS – STT, Gemini LLM, TTS Integration
+# Indonesian Voice Chatbot: End-to-End Speech Processing with Gemini
 
-Proyek UAS ini merupakan aplikasi chatbot berbasis suara yang memungkinkan pengguna berbicara langsung melalui antarmuka web. Sistem akan mengenali suara pengguna, mengubahnya menjadi teks (Speech-to-Text), memprosesnya menggunakan model bahasa besar (Gemini API), lalu mengubah hasil jawabannya kembali menjadi suara (Text-to-Speech).
+## Overview
 
-## 📌 Fitur Utama
-- 🎙️ Speech-to-Text (STT) menggunakan `whisper.cpp` dari OpenAI.
-- 🧠 LLM Integration menggunakan Google Gemini API untuk menghasilkan respons dalam Bahasa Indonesia.
-- 🔊 Text-to-Speech (TTS) menggunakan model Coqui TTS (Indonesian TTS).
-- 🧪 Antarmuka pengguna interaktif berbasis `Gradio` untuk pengujian langsung dari browser.
+An end-to-end voice chatbot that enables users to interact with an AI assistant through spoken Indonesian. The application integrates Speech-to-Text (STT), Large Language Model (LLM) processing, and Text-to-Speech (TTS) into a single workflow.
 
-## 🗂️ Struktur Proyek
-```
-voice_chatbot_project/
+The system captures user speech, transcribes it into text using Whisper, generates a response through the Google Gemini API, and converts the generated response into spoken audio using Coqui TTS.
+
+The application provides a browser-based interface built with Gradio for real-time interaction and testing.
+
+## System Architecture
+
+The application follows a sequential speech-processing pipeline:
+
+1. **Speech Input:** Users provide voice input through the web interface.
+2. **Speech-to-Text:** `whisper.cpp` processes the audio and generates a text transcription.
+3. **Language Processing:** The transcribed text is sent to the Google Gemini API to generate a response in Indonesian.
+4. **Text Processing:** The generated response is processed into phonetic representations when required by the TTS model.
+5. **Text-to-Speech:** Coqui TTS converts the processed response into spoken audio using the Indonesian voice model.
+6. **Audio Output:** The generated audio is returned to the user through the web interface.
+
+## Key Components
+
+- **Speech Recognition:** OpenAI Whisper, implemented through `whisper.cpp`, for converting speech into text.
+- **Language Model:** Google Gemini API for understanding user input and generating contextual responses in Indonesian.
+- **Speech Synthesis:** Coqui TTS with an Indonesian voice model for generating spoken responses.
+- **Backend:** FastAPI for handling application endpoints and coordinating the processing pipeline.
+- **User Interface:** Gradio for browser-based voice interaction and testing.
+
+## Project Structure
+
+```text
+indonesian-voice-chatbot/
 │
 ├── app/
-│   ├── main.py            # Endpoint utama FastAPI
-│   ├── llm.py             # Integrasi Gemini API
-│   ├── stt.py             # Transkripsi suara (whisper.cpp)
-│   ├── tts.py             # TTS dengan Coqui
-│   └── whisper.cpp/       # Hasil clone whisper.cpp
-│   └── coqui_utils/       # Model dan config Coqui TTS
+│   ├── main.py             # FastAPI application and main endpoints
+│   ├── llm.py              # Gemini API integration
+│   ├── stt.py              # Speech-to-Text processing
+│   ├── tts.py              # Text-to-Speech processing
+│   ├── whisper.cpp/        # Whisper speech recognition engine
+│   └── coqui_utils/        # Coqui TTS models and configuration
 │
 ├── gradio_app/
-│   └── app.py             # Frontend dengan Gradio
+│   └── app.py              # Gradio interface
 │
-├── .env                   # Menyimpan Gemini API Key
-├── requirements.txt       # Daftar dependensi Python
+├── .env                    # Environment variables and API keys
+├── requirements.txt        # Python dependencies
+└── README.md
 ```
 
-## 📚 Catatan
-- Semua file audio menggunakan format `.wav`.
-- Untuk menghasilkan fonem seperti `dəˈnɡan`, teks dari Gemini harus dikonversi ke fonetik.
-- Disarankan menggunakan model Whisper: `ggml-large-v3-turbo`.
-- Gunakan speaker: `wibowo` dari model Coqui v1.2.
+## Technical Details
 
-## 👨‍💻 Dibuat Untuk
-Proyek UAS mata kuliah *Pemrosesan Bahasa Alami* — Semester Genap 2024/2025.
+- Audio input and output are handled in WAV format.
+- Whisper uses the `ggml-large-v3-turbo` model for speech recognition.
+- Gemini generates responses in Indonesian.
+- Phonetic text processing is used to improve pronunciation accuracy during speech synthesis.
+- Coqui TTS uses the `wibowo` speaker from the Indonesian TTS model (v1.2).
 
-## Link Presentasi Youtube
+## Technologies
+
+Python, FastAPI, Gradio, Whisper.cpp, Google Gemini API, Coqui TTS, Speech Recognition, Natural Language Processing.
+
+## Demonstration
+
+**Project Presentation:**  
 https://youtu.be/4jqllXftTcU
 
-## Link Postingan Linkedin
-https://www.linkedin.com/posts/muhammad-habil-aswad_naturallanguageprocessing-speechtotext-texttospeech-activity-7329092417524027392-GRrq?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEPe3NQBV7eGlw-3fxeacIpgAMQ_KD-dblo
+**LinkedIn Post:**  
+https://www.linkedin.com/posts/muhammad-habil-aswad_naturallanguageprocessing-speechtotext-texttospeech-activity-7329092417524027392-GRrq
+
+## Project Context
+
+Developed as a final project for the Natural Language Processing course, Academic Year 2024/2025, at Universitas Syiah Kuala.
